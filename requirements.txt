@@ -4,5 +4,5 @@ numpy
 pandas
 torch
 scikit-learn
-mediapipe
+#mediapipe
 speechrecognition
