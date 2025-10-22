@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Exam Proctoring Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    body {
+        background-color: #f7f9fc;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(90deg, #4facfe, #00f2fe);
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header .logo {
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .student-info {
+        text-align: left;
+        font-size: 14px;
+        margin: 15px 30px 0 30px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 20px auto 40px auto;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        display: none;
+    }
+
+    h1 {
+        color: #222;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .exam-card {
+        padding: 20px;
+        background: #f9fcff;
+        border: 1px solid #e0ecf7;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        transition: background 0.3s;
+    }
+
+    .exam-card.unanswered {
+        background: #fdecea;
+        border: 1px solid #ef9a9a;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        background: #4facfe;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    button:hover {
+        background: #3b8de0;
+    }
+
+    #videoContainer {
+        position: fixed;
+        top: 120px;
+        right: 20px;
+        z-index: 9999;
+        background: white;
+        border: 2px solid #4facfe;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    #videoContainer p {
+        margin: 0;
+        font-size: 12px;
+        font-weight: bold;
+        color: #333;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    #resultBox {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: bold;
+        display: none;
+    }
+
+    .pass {
+        background: #e0f9e8;
+        color: #2e7d32;
+        border: 1px solid #a5d6a7;
+    }
+
+    .fail {
+        background: #fdecea;
+        color: #c62828;
+        border: 1px solid #ef9a9a;
+    }
+
+    .correct-answer {
+        font-size: 13px;
+        color: #444;
+        margin-top: 5px;
+    }
+
+    #examTimer {
+        display: none;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        color: #ff4757;
+        margin: 15px 0;
+    }
+
+    #startExamBtn {
+        display: block;
+        margin: 20px auto;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <div class="logo">🎓 Online Exam Portal</div>
+    </header>
+
+    <div class="student-info">
+        <p><strong>Name:</strong> Md Shozol Islam</p>
+        <p><strong>Roll:</strong> 2221692</p>
+    </div>
+
+    <div id="videoContainer">
+        <p>📷 Camera</p>
+        <video id="webcam" width="200" height="150" autoplay></video>
+    </div>
+
+    <div id="examTimer">Time Left: 30:00</div>
+
+    <div class="container" id="examContainer">
+        <h1>Welcome to Your Exam</h1>
+        <form id="examForm">
+            <!-- ================= 10 Questions ================= -->
+            <div class="exam-card">
+                <p>1. What is the capital of France?</p>
+                <input type="radio" name="q1" value="Paris"> Paris<br>
+                <input type="radio" name="q1" value="London"> London<br>
+                <input type="radio" name="q1" value="Rome"> Rome<br>
+                <div class="correct-answer" style="display:none;">Correct Answer: Paris</div>
+            </div>
+            <div class="exam-card">
+                <p>2. 5 + 3 = ?</p>
+                <input type="radio" name="q2" value="7"> 7<br>
+                <input type="radio" name="q2" value="8"> 8<br>
+                <input type="radio" name="q2" value="9"> 9<br>
+                <div class="correct-answer" style="display:none;">Correct Answer: 8</div>
+            </div>
+            <div class="exam-card">
+                <p>3. Largest planet in Solar System?</p>
+                <input type="radio" name="q3" value="Earth"> Earth<br>
+                <input type="radio" name="q3" value="Jupiter"> Jupiter<br>
+                <input type="radio" name="q3" value="Mars"> Mars<br>
+                <div class="correct-answer" style="display:none;">Correct Answer: Jupiter</div>
+            </div>
+            <div class="exam-card">
+                <p>4. Python is a ____ language?</p>
+                <input type="radio" name="q4" value="Programming"> Programming<br>
+                <input type="radio" name="q4" value="Snake"> Snake<br>
+                <input type="radio" name="q4" value="Markup"> Markup<br>
+                <div class="correct-answer" style="display:none;">Correct Answer: Programming</div>
+            </div>
+            <div class="exam-card">
+                <p>5. 10 / 2 = ?</p>
+                <input type="radio" name="q5" value="2"> 2<br>
+                <input type="radio" name="q5" value="5"> 5<br>
+                <input type="radio" name="q5" value="10"> 10<br>
+                <div class="correct-answer" style="display:none;">Correct Answer: 5</div>
+            </div>
+            <div class="exam-card">
+                <p>6. Sun rises in the?</p>
+                <input type="radio" name="q6" value="West"> West<br>
+                <input type="radio" name="q6" value="East"> East<br>
+                <input type="radio" name="q6" value="North"> North<br>
+                <div class="correct-answer" style="display:none;">Correct Answer: East</div>
+            </div>
+            <div class="exam-card">
+                <p>7. Who invented the light bulb?</p>
+                <input type="radio" name="q7" value="Edison"> Edison<br>
+                <input type="radio" name="q7" value="Tesla"> Tesla<br>
+                <input type="radio" name="q7" value="Newton"> Newton<br>
+                <div class="correct-answer" style="display:none;">Correct Answer: Edison</div>
+            </div>
+            <div class="exam-card">
+                <p>8. Water formula is?</p>
+                <input type="radio" name="q8" value="CO2"> CO2<br>
+                <input type="radio" name="q8" value="H2O"> H2O<br>
+                <input type="radio" name="q8" value="O2"> O2<br>
+                <div class="correct-answer" style="display:none;">Correct Answer: H2O</div>
+            </div>
+            <div class="exam-card">
+                <p>9. 12 x 2 = ?</p>
+                <input type="radio" name="q9" value="22"> 22<br>
+                <input type="radio" name="q9" value="24"> 24<br>
+                <input type="radio" name="q9" value="26"> 26<br>
+                <div class="correct-answer" style="display:none;">Correct Answer: 24</div>
+            </div>
+            <div class="exam-card">
+                <p>10. HTML stands for?</p>
+                <input type="radio" name="q10" value="Hyper Text Markup Language"> Hyper Text Markup Language<br>
+                <input type="radio" name="q10" value="High Tool Multi Language"> High Tool Multi Language<br>
+                <input type="radio" name="q10" value="None"> None<br>
+                <div class="correct-answer" style="display:none;">Correct Answer: Hyper Text Markup Language</div>
+            </div>
+
+            <button type="button" onclick="submitExam()">Submit Exam</button>
+        </form>
+
+        <div id="resultBox"></div>
+    </div>
+
+<script>
+const video = document.getElementById('webcam');
+let stream = null;
+
+// Camera Start
+async function startCamera() {
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+        video.srcObject = stream;
+    } catch(err) {
+        alert("Camera Error: "+err.message);
+    }
+}
+startCamera();
+
+// Start Button & Timer
+const startBtn = document.createElement("button");
+startBtn.textContent = "Start Exam";
+startBtn.id = "startExamBtn";
+startBtn.style.padding = "12px 25px";
+startBtn.style.fontSize = "16px";
+startBtn.style.background = "#4facfe";
+startBtn.style.border = "none";
+startBtn.style.borderRadius = "6px";
+startBtn.style.cursor = "pointer";
+startBtn.style.color = "white";
+startBtn.style.fontWeight = "600";
+startBtn.style.display = "block";
+startBtn.style.margin = "20px auto";
+document.body.insertBefore(startBtn, document.getElementById("examContainer"));
+
+const examContainer = document.getElementById("examContainer");
+const timerElement = document.getElementById("examTimer");
+timerElement.style.display = "none";
+
+let totalTime = 30*60;
+let timerInterval;
+let switchCount = 0;
+
+startBtn.addEventListener("click", function(){
+    startBtn.style.display="none";
+    examContainer.style.display="block";
+    timerElement.style.display="block";
+
+    timerInterval = setInterval(()=>{
+        let minutes = Math.floor(totalTime/60);
+        let seconds = totalTime%60;
+        timerElement.textContent = `Time Left: ${minutes}:${seconds<10?'0'+seconds:seconds}`;
+        totalTime--;
+        if(totalTime<0) submitExam();
+    },1000);
+});
+
+// Tab switch warning
+document.addEventListener('visibilitychange', function(){
+    if(document.hidden){
+        switchCount++;
+        if(switchCount>=2){
+            alert("⚠️ You switched tab 2 times! Disqualified.");
+            submitExam(true);
+        } else {
+            alert(`⚠️ Warning! You switched tab ${switchCount} times`);
+        }
+    }
+});
+
+// Exam Submission
+function submitExam(disqualify=false){
+    const correctAnswers = {q1:"Paris",q2:"8",q3:"Jupiter",q4:"Programming",q5:"5",q6:"East",q7:"Edison",q8:"H2O",q9:"24",q10:"Hyper Text Markup Language"};
+    
+    // ================= Check for unanswered questions =================
+    if(!disqualify){
+        let unanswered=false;
+        document.querySelectorAll('.exam-card').forEach(card=>{
+            const name = card.querySelector('input[type=radio]').name;
+            if(!document.querySelector(`input[name="${name}"]:checked`)){
+                card.classList.add('unanswered'); // highlight unanswered
+                unanswered=true;
+            } else {
+                card.classList.remove('unanswered');
+            }
+        });
+        if(unanswered){
+            alert("⚠️ You must answer all questions before submitting!");
+            return; // stop submission
+        }
+    }
+
+    let score=0;
+    if(!disqualify){
+        for(let q in correctAnswers){
+            const ans=document.querySelector(`input[name="${q}"]:checked`);
+            if(ans && ans.value===correctAnswers[q]) score++;
+        }
+    }
+    else score=0;
+
+    document.querySelectorAll(".correct-answer").forEach(el=>el.style.display="block");
+    document.querySelectorAll("input[type=radio]").forEach(el=>el.disabled=true);
+
+    if(stream) stream.getTracks().forEach(track=>track.stop());
+    clearInterval(timerInterval);
+
+    const resultBox=document.getElementById("resultBox");
+    resultBox.style.display="block";
+    if(score>=5){
+        resultBox.className="pass";
+        resultBox.innerHTML=`✅ Congratulations, You Passed! <br> Score: ${score}/10`;
+    } else{
+        resultBox.className="fail";
+        resultBox.innerHTML=`❌ You Failed. <br> Score: ${score}/10`;
+    }
+}
+</script>
+</body>
+</html>

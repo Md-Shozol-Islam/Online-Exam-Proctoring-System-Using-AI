@@ -1,0 +1,160 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body & Background */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #333;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    border-radius: 0 0 12px 12px;
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Student Info */
+.student-info {
+    text-align: left;
+    font-size: 14px;
+    margin: 15px 30px 0 30px;
+    background: rgba(255,255,255,0.1);
+    padding: 10px 15px;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 20px auto 40px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Exam Card */
+.exam-card {
+    padding: 20px;
+    background: #f9fcff;
+    border: 1px solid #e0ecf7;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    transition: all 0.3s;
+}
+
+.exam-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.exam-card p {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 15px auto;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Camera */
+#videoContainer {
+    position: fixed;
+    top: 120px;
+    right: 20px;
+    z-index: 9999;
+    background: white;
+    border: 2px solid #4facfe;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+#videoContainer p {
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Result Box */
+#resultBox {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    display: none;
+}
+
+.pass {
+    background: #e0f9e8;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.fail {
+    background: #fdecea;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+
+/* Correct Answer */
+.correct-answer {
+    font-size: 13px;
+    color: #444;
+    margin-top: 5px;
+}
+
+/* Timer */
+#examTimer {
+    display: none;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff4757;
+    padding: 10px 15px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    max-width: 180px;
+    margin: 20px auto;
+}
+
+/* Hover effect on container */
+.container:hover {
+    transform: translateY(-2px);
+    transition: all 0.3s;
+}
